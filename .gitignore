@@ -1,0 +1,84 @@
+# .gitignore for sdr-firmware
+# Based on github/gitignore C, C++ and CMake templates, deduplicated and
+# trimmed for an out-of-source CMake build targeting bare-metal Arm + host tests.
+
+# ---- Build output (all builds go in build/ via CMakePresets) ----
+[Bb]uild/
+[Bb]uild-*/
+cmake-build-*/
+out/
+
+# ---- CMake ----
+CMakeFiles/
+CMakeCache.txt
+CMakeScripts/
+CMakeUserPresets.json        # personal presets; CMakePresets.json IS committed
+CTestTestfile.cmake
+cmake_install.cmake
+install_manifest.txt
+compile_commands.json
+_deps/
+Testing/
+
+# ---- Compiler and linker artifacts ----
+*.o
+*.obj
+*.d
+*.gch
+*.pch
+*.a
+*.lib
+*.so
+*.so.*
+*.dylib
+*.dll
+*.dwo
+*.ilk
+*.pdb
+
+# ---- Firmware images ----
+*.elf
+*.axf
+*.bin
+*.hex
+*.out
+*.exe
+
+# Linker maps (*.map) and stack-usage files (*.su) are ignored in general,
+# but allowed in verify/, where they're committed as evidence for the writeups.
+*.map
+*.su
+!verify/**/*.map
+!verify/**/*.su
+
+# ---- Coverage and profiling ----
+*.gcda
+*.gcno
+*.gcov
+*.profraw
+*.profdata
+
+# ---- Fuzzing (libFuzzer output; seed corpora in tests/fuzz/corpus/ are committed) ----
+crash-*
+leak-*
+timeout-*
+oom-*
+
+# ---- Tooling caches ----
+.cache/                      # clangd
+__pycache__/
+.venv/
+
+# ---- Editors and OS ----
+.vscode/*
+!.vscode/extensions.json
+.idea/
+*.swp
+*~
+.DS_Store
+Thumbs.db
+
+# ---- Temporary files ----
+*.tmp
+*.bak
+*.log
